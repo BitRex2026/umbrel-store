@@ -19,6 +19,9 @@ permissions:
 env:
   APP_DIR: mine-public-pool-v2
   IMAGE_NAME: public-pool-v2
+  # GHCR repository names must be lowercase. Keep this in sync with your
+  # GitHub username (BitRex2026 -> bitrex2026).
+  IMAGE_OWNER: bitrex2026
 
 jobs:
   build:
@@ -49,12 +52,12 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}:latest
-            ghcr.io/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}:0.1.0
+            ghcr.io/${{ env.IMAGE_OWNER }}/${{ env.IMAGE_NAME }}:latest
+            ghcr.io/${{ env.IMAGE_OWNER }}/${{ env.IMAGE_NAME }}:0.1.0
 
       - name: Compute digest and pin it in docker-compose.yml
         env:
-          IMAGE: ghcr.io/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}:0.1.0
+          IMAGE: ghcr.io/${{ env.IMAGE_OWNER }}/${{ env.IMAGE_NAME }}:0.1.0
         run: |
           DIGEST=$(docker buildx imagetools inspect "${IMAGE}" --format '{{index .ManifestDigest}}')
           echo "Manifest digest: ${DIGEST}"
