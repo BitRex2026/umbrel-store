@@ -59,7 +59,12 @@ jobs:
         env:
           IMAGE: ghcr.io/${{ env.IMAGE_OWNER }}/${{ env.IMAGE_NAME }}:0.1.0
         run: |
-          DIGEST=$(docker buildx imagetools inspect "${IMAGE}" --format '{{index .ManifestDigest}}')
+          # Read the top-level Digest line; buildx has no ManifestDigest field.
+          DIGEST=$(docker buildx imagetools inspect "${IMAGE}" | awk '/^Digest:/ {print $2; exit}')
+          if [[ ! "${DIGEST}" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+            echo "Could not determine a valid image digest" >&2
+            exit 1
+          fi
           echo "Manifest digest: ${DIGEST}"
           python3 - <<'PY'
           import os
