@@ -20,12 +20,15 @@ youtube : https://www.youtube.com/watch?v=infxjbrQFDs
 
 
 Connect your miner
+
 Use the pool address as seen from your miner.
 
 Pool URL
+
 stratum+tcp://umbrel.local:3333
-Copy
+
+
 Username
 bc1qamhwlusz690qfxtm4kte40dhcyg4fthhm04can.worker1
-Copy
+
 Replace the address with your own payout address on mainnet. Use a unique worker name after the dot. For V1, set the password to x for automatic difficulty.
