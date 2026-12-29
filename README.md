@@ -29,6 +29,6 @@ stratum+tcp://umbrel.local:3333
 
 
 Username
-bc1qamhwlusz690qfxtm4kte40dhcyg4fthhm04can.worker1
+yor-bitcoin-address.worker1
 
 Replace the address with your own payout address on mainnet. Use a unique worker name after the dot. For V1, set the password to x for automatic difficulty.
