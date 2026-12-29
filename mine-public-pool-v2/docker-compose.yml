@@ -1,0 +1,52 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      # Routes the Umbrel owner's authenticated session to the pool dashboard.
+      APP_HOST: mine-public-pool-v2_server_1
+      APP_PORT: 8080
+      # The dashboard calls its own API on the same origin; whitelist those
+      # paths so they load without re-prompting for the Umbrel login.
+      PROXY_AUTH_WHITELIST: "/api/*"
+
+  server:
+    # --- Local / direct testing (any Docker host, incl. your Umbrel over SSH) ---
+    # Build and run with:  docker compose up -d --build
+    #
+    # --- Umbrel App Store ---
+    # The CI workflow in .github/workflows/build.yml builds the multi-arch
+    # image, pushes it to GHCR, and replaces the block below with a
+    # digest-pinned `image:` line automatically. Do not edit by hand.
+    # umbrel-image-line
+    build:
+      context: .
+      dockerfile: Dockerfile
+    user: "10001:10001"
+    restart: on-failure
+    stop_grace_period: 1m
+    ports:
+      # Stratum V1 endpoint for your miners on the LAN (Bitaxe, NerdMiner, ...).
+      - "3333:3333/tcp"
+    volumes:
+      - "${APP_DATA_DIR}/data:/data"
+    environment:
+      # --- Bitcoin Core (injected by Umbrel's bitcoin app) ---
+      POOL_NETWORK: "mainnet"
+      POOL_BITCOIN_RPC_URL: "http://${APP_BITCOIN_NODE_IP}:${APP_BITCOIN_RPC_PORT}"
+      POOL_BITCOIN_USER: "${APP_BITCOIN_RPC_USER}"
+      POOL_BITCOIN_PASSWORD: "${APP_BITCOIN_RPC_PASS}"
+      # Fast block notifications via ZMQ. The pool falls back to RPC long
+      # polling automatically if ZMQ is not available on your node.
+      POOL_BITCOIN_ZMQ_HASHBLOCK: "tcp://${APP_BITCOIN_NODE_IP}:${APP_BITCOIN_ZMQ_HASHBLOCK_PORT}"
+      # --- Pool listeners ---
+      POOL_WEB_LISTEN: "0.0.0.0:8080"
+      # Keep the public dashboard identical to upstream: no extra Diagnostics
+      # tab or operator metrics on the non-loopback listener.
+      POOL_WEB_DIAGNOSTICS: "disabled"
+      POOL_WEB_METRICS: "disabled"
+      # Show the same miner-facing URL in Overview and Connect miner.
+      POOL_WEB_STRATUM_ENDPOINT: "${DEVICE_DOMAIN_NAME}:3333"
+      POOL_STRATUM_LISTEN: "0.0.0.0:3333"
+      POOL_STRATUM_MAX_CONNECTIONS: "1000"
+      POOL_STORAGE_PATH: "/data/pool.sqlite3"
