@@ -18,10 +18,7 @@ services:
     # The CI workflow in .github/workflows/build.yml builds the multi-arch
     # image, pushes it to GHCR, and replaces the block below with a
     # digest-pinned `image:` line automatically. Do not edit by hand.
-    # umbrel-image-line
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ghcr.io/bitrex2026/public-pool-v2:0.1.0@sha256:76b55eae8d4810cbe0110d747182dcace252df145f86d91d7186230f924c5a45
     user: "10001:10001"
     restart: on-failure
     stop_grace_period: 1m
