@@ -19,9 +19,7 @@ services:
     # image, pushes it to GHCR, and replaces the block below with a
     # digest-pinned `image:` line automatically. Do not edit by hand.
     # umbrel-image-line
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ghcr.io/bitrex2026/public-pool-v2:0.1.4@sha256:72d4aefbcd3a44b44414a5ef366322ade405c16a80e06a03debb94bed5427cc8
     # Do not override the image user here: its entrypoint repairs the bind
     # mount as root, then drops to UID/GID 10001 before starting the pool.
     restart: on-failure
