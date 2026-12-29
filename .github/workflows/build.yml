@@ -66,6 +66,7 @@ jobs:
             exit 1
           fi
           echo "Manifest digest: ${DIGEST}"
+          export DIGEST
           python3 - <<'PY'
           import os
           p = os.environ["APP_DIR"] + "/docker-compose.yml"
