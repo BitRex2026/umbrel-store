@@ -40,9 +40,9 @@ repo: https://github.com/benjamin-wilson/public-pool-v2
 support: https://github.com/benjamin-wilson/public-pool-v2/issues
 port: 8090
 gallery:
-  - 1.png
-  - 2.png
-  - 3.png
+  - https://raw.githubusercontent.com/BitRex2026/umbrel-store/main/mine-public-pool-v2/1.png
+  - https://raw.githubusercontent.com/BitRex2026/umbrel-store/main/mine-public-pool-v2/2.png
+  - https://raw.githubusercontent.com/BitRex2026/umbrel-store/main/mine-public-pool-v2/3.png
 releaseNotes: >-
   Automatic difficulty variant: enables VarDiff after miner difficulty
   suggestions. Includes the official Public Pool icon and Nerd Gamma device-label
