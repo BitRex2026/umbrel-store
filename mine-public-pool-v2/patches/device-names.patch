@@ -1,0 +1,44 @@
+diff --git a/src/storage/scores.blood b/src/storage/scores.blood
+index 42cc156..38f821d 100644
+--- a/src/storage/scores.blood
++++ b/src/storage/scores.blood
+@@ -30,6 +30,12 @@ struct HighScores {
+ // Do not expose arbitrary user-agent strings, firmware, serial numbers or
+ // worker names on the home page. Keep only a short device family.
+ priv fn score_device(agent: str) -> str {
++    // NerdOS uses UTF-8 gamma in these two known device model names. Give
++    // them safe ASCII labels without relaxing validation for other agents.
++    if agent == "NerdOCTAXE-γ" || agent.starts_with("NerdOCTAXE-γ/") ||
++        agent.starts_with("NerdOCTAXE-γ ") { return "NerdOCTAXE-Gamma" }
++    if agent == "NerdHaxe-γ" || agent.starts_with("NerdHaxe-γ/") ||
++        agent.starts_with("NerdHaxe-γ ") { return "NerdHaxe-Gamma" }
+     let end = 0u64
+     while end < agent.len() {
+         let c = agent.byte(end)
+diff --git a/src/storage/scores_tests.blood b/src/storage/scores_tests.blood
+index 7d08e3d..5b54d0d 100644
+--- a/src/storage/scores_tests.blood
++++ b/src/storage/scores_tests.blood
+@@ -27,6 +27,22 @@ test "high scores use the complete hash, isolate device names and survive a snap
+     assert restored.render() == page
+ }
+ 
++test "known UTF-8 Nerd device names produce safe ASCII score labels" {
++    let b = HighScores {}
++    let hash = "0000000000000000000000000000000000000000000000000000000000000001"
++    let best = difficulty(reversed(parse_hash(hash)?))
++    b.offer("address-nerd",hash,best,"NerdOCTAXE-γ/BM1370/v1.1.3",200)
++    let page = b.render()
++    let rows = std.json.decode<Vec<PublicScore>>(page)?
++    assert rows.len() == 1 && rows[0].device == "NerdOCTAXE-Gamma"
++    assert !page.contains("γ") && !page.contains("BM1370")
++    assert score_device("NerdOCTAXE-γ") == "NerdOCTAXE-Gamma"
++    assert score_device("NerdHaxe-γ BM1370 v1.1.3") == "NerdHaxe-Gamma"
++    assert score_device("NerdOCTAXE-γ<script>") == ""
++    assert score_device("NerdHaxe-γ<script>") == ""
++    assert score_device("<script>") == ""
++}
++
+ test "top ten evicts, de-duplicates across workers and preserves Base58 case" {
+     let b = HighScores {}
+     for i in 0..14 {

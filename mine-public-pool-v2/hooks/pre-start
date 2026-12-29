@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Prepare the host directory mounted at /data before the pool starts.
+# The container entrypoint also performs this repair, so this hook is an
+# additional host-side safeguard rather than a single point of failure.
+set -euo pipefail
+
+APP_DIR="${APP_DATA_DIR:-$(readlink -f "$(dirname "${BASH_SOURCE[0]}")/..")}"
+# umbrelOS 2.x can relocate data/. APP_DATA_ROOT already includes data/.
+DATA_DIR="${APP_DATA_ROOT:-${APP_DIR}/data}"
+OWNER="10001:10001"
+
+run_privileged() {
+  if [[ "$(id -u)" -eq 0 ]]; then
+    "$@"
+  elif command -v sudo >/dev/null 2>&1; then
+    sudo -n "$@"
+  else
+    echo "mine-public-pool-v2: root privileges are required to prepare ${DATA_DIR}" >&2
+    return 1
+  fi
+}
+
+run_privileged mkdir -p -- "${DATA_DIR}"
+run_privileged chown -R "${OWNER}" -- "${DATA_DIR}"
+run_privileged chmod -R u+rwX -- "${DATA_DIR}"
+
+actual_owner="$(run_privileged stat -c '%u:%g' -- "${DATA_DIR}")"
+if [[ "${actual_owner}" != "${OWNER}" ]]; then
+  echo "mine-public-pool-v2: expected ${DATA_DIR} to be owned by ${OWNER}, got ${actual_owner}" >&2
+  exit 1
+fi
+
+echo "mine-public-pool-v2: prepared ${DATA_DIR} for uid/gid 10001"

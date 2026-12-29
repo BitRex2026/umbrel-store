@@ -1,0 +1,50 @@
+manifestVersion: 1.1
+id: mine-public-pool-v2
+category: bitcoin
+name: Public Pool V2
+version: "0.1.4"
+tagline: Modern solo Bitcoin mining, straight from your Umbrel node
+icon: https://raw.githubusercontent.com/benjamin-wilson/public-pool-v2/4b9212d0d30b42b22ac4a337d25de26e9c8811b0/web/logo.svg
+description: >-
+  Public Pool V2 is an open-source solo Bitcoin mining server. It connects
+  directly to the Bitcoin node you already run on Umbrel and serves the Stratum
+  V1 mining protocol plus a fast, WebGL-powered dashboard.
+
+
+  Point a Bitaxe, NerdMiner, or any Stratum miner at it. When one of your miners
+  finds a block, the entire coinbase reward — subsidy plus transaction fees — is
+  paid straight to that miner's own Bitcoin address. There is no pool wallet, no
+  shared reward split, no account balance and no fees.
+
+
+  Compared with the original Public Pool app this brings the rebuilt dashboard:
+  live hashrate charts, per-miner leaderboards, a blocks view, and an animated
+  network visualization, plus the upstream engine's native Stratum V2 support.
+
+
+  To connect a miner:
+
+    - Stratum address: your Umbrel's LAN address on port 3333 (e.g. umbrel.local:3333)
+
+    - Username: your Bitcoin address, then a dot and any worker name (e.g. bc1q...mybitaxe)
+
+    - Password: x
+
+
+  Requires the Bitcoin Node app to be installed and fully synced.
+developer: Benjamin Wilson
+website: "https://web.public-pool.io/#overview"
+dependencies:
+  - bitcoin
+repo: https://github.com/benjamin-wilson/public-pool-v2
+support: https://github.com/benjamin-wilson/public-pool-v2/issues
+port: 8090
+gallery:
+  - 1.png
+  - 2.png
+  - 3.png
+releaseNotes: >-
+  Automatic difficulty variant: enables VarDiff after miner difficulty
+  suggestions. Includes the official Public Pool icon and Nerd Gamma device-label
+  compatibility fix. Wired to your Bitcoin node over RPC and ZMQ hashblock for
+  fast new-block notifications, exposing Stratum V1 on port 3333 for your miners.
