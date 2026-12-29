@@ -1,7 +1,7 @@
 
 support :
 
-BTC address : bc1qc6kzqynntf7y06t3e5d5lzzw3s4txmc5yhwlyk
+BTC address : bc1qamhwlusz690qfxtm4kte40dhcyg4fthhm04can
 
 ETH address : 0x328adbE2c080bF1101991f437ab4107Bd55e4852
 
